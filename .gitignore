@@ -1,0 +1,8 @@
+.venv/
+data/
+.metadata/
+__pycache__/
+tools/host_test/feat_dump
+tools/host_test/libkwspost.so
+KWS_UpDown/Debug/
+.DS_Store
