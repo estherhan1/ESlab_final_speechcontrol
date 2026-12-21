@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
 
 import numpy as np
 from scipy.io import wavfile
@@ -144,9 +145,10 @@ def main():
     if not labels or len(labels) != len(set(labels)) or any(x not in COMMANDS for x in labels):
         ap.error("--labels 必須是不重複的有效指令代號")
     out = args.out / f"{args.speaker}_{args.session}"
+    package = args.out / f"{args.speaker}_{args.session}.zip"
     manifest_path = out / f"manifest_{args.speaker}_{args.session}.json"
-    if out.exists():
-        ap.error(f"{out} 已存在；請換 --session，避免覆蓋或混入舊資料")
+    if out.exists() or package.exists():
+        ap.error(f"{out} 或 {package} 已存在；請換 --session，避免覆蓋或混入舊資料")
     if args.source == "board":
         print("板子模式：請先燒錄 model/KWS_UpDown_record.elf", flush=True)
     else:
@@ -179,7 +181,11 @@ def main():
             manifest["port"] = port
         manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
         print(f"已存 {filename}（{len(samples) / SR:.1f} 秒）", flush=True)
+    with ZipFile(package, "x", compression=ZIP_DEFLATED) as archive:
+        for path in sorted(out.iterdir()):
+            archive.write(path, arcname=f"{out.name}/{path.name}")
     print(f"\n完成：{out}")
+    print(f"請上傳這個檔案：{package}")
 
 
 if __name__ == "__main__":
