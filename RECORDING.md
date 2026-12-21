@@ -2,13 +2,20 @@
 
 在 repo 根目錄開啟 Terminal。錄音時看畫面提示，每次出現「說！」就說指定的句子。每句預設說 3 次；一句錄完後按 Enter 繼續下一句。
 
-## 用電腦麥克風（最簡單）
+## 第一次使用：安裝 Python 環境
 
-需要 macOS、`ffmpeg` 和專案的 `.venv`。如果是第一次下載這個 repo，先安裝錄音需要的套件：
+從 GitHub 新下載 repo 的人，需要先在 repo 根目錄執行一次。電腦錄音和板子錄音都需要這個環境；之後再錄不用重裝。
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install numpy scipy pyserial
+```
+
+## 用電腦麥克風（最簡單）
+
+目前支援 macOS。電腦錄音還需要 `ffmpeg`；板子錄音不需要。
+
+```sh
 brew install ffmpeg
 ```
 
@@ -27,7 +34,7 @@ brew install ffmpeg
 
 ## 用 STM32 板上的麥克風
 
-先把 `model/KWS_UpDown_record.elf` 燒到板子；錄音韌體會透過 ST-LINK 序列埠傳送音訊。若已裝 STM32CubeIDE，可在 Terminal 執行：
+先用 USB 接上板子，並把 `model/KWS_UpDown_record.elf` 燒進去；錄音韌體會透過 ST-LINK 序列埠傳送音訊。這一步需要已安裝 STM32CubeIDE 及其 Programmer。若已裝 STM32CubeIDE，可在 Terminal 執行：
 
 ```sh
 programmer=$(find /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins -name STM32_Programmer_CLI -type f -print -quit)
