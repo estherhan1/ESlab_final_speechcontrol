@@ -4,7 +4,15 @@
 
 ## 用電腦麥克風（最簡單）
 
-需要 macOS、`ffmpeg` 和專案的 `.venv`。如果沒有 ffmpeg，先執行 `brew install ffmpeg`。第一次錄音時，允許 Terminal 使用麥克風。
+需要 macOS、`ffmpeg` 和專案的 `.venv`。如果是第一次下載這個 repo，先安裝錄音需要的套件：
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy scipy pyserial
+brew install ffmpeg
+```
+
+第一次錄音時，允許 Terminal 使用麥克風。
 
 ```sh
 .venv/bin/python training/record_simple.py --source computer --speaker speaker2 --session room1
@@ -39,4 +47,10 @@ programmer=$(find /Applications/STM32CubeIDE.app/Contents/Eclipse/plugins -name 
 
 額外錄 30 秒非指令聲音，可在上述任一指令後加 `--negative-seconds 30`。這段可以是一般說話或環境聲，但不要說真正的控制指令。
 
-錄完後會在 `data/recordings/<speaker>_<session>/` 看到 16 kHz WAV 與 `manifest_*.json`。每次錄新的一批請換 `--session`；腳本不會覆蓋舊資料。`data/` 已被 Git 忽略，錄音不會因為推程式碼而公開。若要拿新錄音評估模型，請把整個資料夾留著，並告訴我它的路徑；板子錄音與電腦錄音會分開比較。
+錄完後會在 `data/recordings/<speaker>_<session>/` 看到 16 kHz WAV 與 `manifest_*.json`。旁邊也會自動產生 **`data/recordings/<speaker>_<session>.zip`**；請把這個 ZIP 上傳給收件者。每次錄新的一批請換 `--session`；腳本不會覆蓋舊資料。`data/` 已被 Git 忽略，錄音不會因為推程式碼而公開。
+
+## 別人錄音後如何交給我
+
+建議由收件者在 Dropbox 建立 **File Request／檔案請求**，把產生的上傳連結傳給錄音者。錄音者按連結，上傳剛才的 ZIP 即可；不需要 GitHub 帳號，也不需要接觸你的 repo。這個方式可收多人的檔案，並由收件者統一下載。請先告訴錄音者音檔將用於語音辨識模型訓練。
+
+如果大家都有 Google 帳號，也可以用 Google 表單的「檔案上傳」題型收 ZIP；填答者必須登入 Google 帳號。收到 ZIP 後保留檔名與內部的 manifest，便能知道說話者代號、場次和每句指令的提示時間。板子錄音與電腦錄音應分開比較。
