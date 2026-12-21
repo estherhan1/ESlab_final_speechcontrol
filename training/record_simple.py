@@ -117,7 +117,7 @@ def record_board(duration, cue_times, requested_port):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--source", choices=("computer", "board"), default="computer")
+    ap.add_argument("--source", choices=("computer", "board"), default="board")
     ap.add_argument("--speaker", type=valid_tag,
                     help="說話者代號，例如 esther；請勿填真實姓名")
     ap.add_argument("--session", type=valid_tag,
