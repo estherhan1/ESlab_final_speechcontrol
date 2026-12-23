@@ -1,0 +1,57 @@
+{
+  "architecture": "tcres8",
+  "window_seconds": 1.5,
+  "highpass_hz": 300.0,
+  "tts_locales": [
+    "zh_TW"
+  ],
+  "public_positive_sources": [],
+  "external_negative_source": "data/external/syntts_commands_samples",
+  "extra_negative_sources": [
+    "data/external/dspspeech20_negatives/train_core",
+    "data/external/aishell3_negatives/train"
+  ],
+  "extra_negative_repeat": 4,
+  "once_negative_sources": [
+    "data/external/real_mandarin_negatives_100/train",
+    "data/external/music_context_negatives_320/train"
+  ],
+  "synthetic_command_zip": "data/mandarin_command_audio_noisy_1950.zip",
+  "synthetic_voice_prefix": null,
+  "synthetic_copies": 1,
+  "epochs": 40,
+  "pitch_range": [
+    0.9,
+    1.12
+  ],
+  "tempo_range": [
+    0.85,
+    1.2
+  ],
+  "seed": 1,
+  "ignore_jingyin": true,
+  "ambient_sources": [
+    "data/board/ambient/train",
+    "data/board/ambient/test",
+    "data/board/ambient/live_train",
+    "data/board/ambient/live_test"
+  ],
+  "ambient_repeat": 2,
+  "speech_negatives": [
+    "data/external/ascend/train",
+    "data/external/ascend/train1"
+  ],
+  "speech_hop": 1.0,
+  "esc50": "data/esc50/ESC-50-master",
+  "esc50_test_fold": 5,
+  "excluded_session": null,
+  "holdout_take": null,
+  "small_session_repeat": 12,
+  "training_manifests": [
+    "manifest_speaker1_session1.json",
+    "manifest_speaker1_session2.json",
+    "manifest_speaker1_session3.json",
+    "manifest_guest1_board2.json",
+    "manifest_speaker3_board1.json"
+  ]
+}

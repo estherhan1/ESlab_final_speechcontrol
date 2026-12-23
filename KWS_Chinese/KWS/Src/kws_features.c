@@ -4,6 +4,11 @@
  * Per frame: remove mean -> Hann window -> 512-pt FFT -> |X|^2 -> 40 mel bands -> logf(x + 1e-6)
  * Cost on Cortex-M4F @ 80 MHz: well under 1 ms per frame (one frame every 16 ms).
  */
+/* Runs every 16 ms: keep it fast in CubeIDE Debug (-O0) builds as well (6.7 ms -> 1.6 ms). */
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize ("O2")
+#endif
+
 #include "kws_features.h"
 #include "kws_config.h"
 #include "kws_mel_table.h"

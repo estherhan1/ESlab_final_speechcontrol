@@ -32,6 +32,14 @@ FRAME_COUNT = F.N_FRAMES
 HIGHPASS_HZ = 0.0
 PITCH_RANGE = None      # (low, high) factors; None disables voice perturbation
 TEMPO_RANGE = None
+IGNORE_JINGYIN = False  # True: 靜音 is trained as "not a command"; only 閉嘴 means mute
+
+
+def label_id(name):
+    """Class of a recording label or folder name (mute = 靜音, shut_up = 閉嘴)."""
+    if IGNORE_JINGYIN and name == "mute":
+        return 0
+    return LABEL_TO_ID[ACTION.get(name, name)]
 
 
 def command_crop(audio, cue):
@@ -55,7 +63,7 @@ def teacher_command_crops(manifests, teacher, single_session):
         for item in manifest["recordings"]:
             if item["label"] == "negative":
                 continue
-            label = LABEL_TO_ID[ACTION.get(item["label"], item["label"])]
+            label = label_id(item["label"])
             sr, audio = wavfile.read(manifest_path.parent / item["file"])
             if sr != SR:
                 raise ValueError(item["file"])
@@ -83,13 +91,13 @@ def read_session(path, holdout_take=None):
             for s in range(0, len(x) - WINDOW_SAMPLES, WINDOW_SAMPLES // 2):
                 negatives.append(x[s:s + WINDOW_SAMPLES].copy())
         else:
-            label = ACTION.get(item["label"], item["label"])
+            label = label_id(item["label"])
             rms = np.sqrt(np.mean(x[:len(x) // 1600 * 1600].reshape(-1, 1600) ** 2,
                                   axis=1))
             for i, cue in enumerate(item["cue_seconds"]):
                 if holdout_take is not None and i % 3 == holdout_take:
                     continue
-                positives.append((command_crop(x, cue), LABEL_TO_ID[label]))
+                positives.append((command_crop(x, cue), label))
                 k = round(cue * 10)
                 floor = np.median(rms[max(0, k - 8):k])
                 peak = np.max(rms[k:k + 28])
@@ -170,9 +178,9 @@ def read_music_tts(root, locales=None, include_edge=False):
     for folder in sorted(root.iterdir()) if root.is_dir() else []:
         if not folder.is_dir():
             continue
-        label = ACTION.get(folder.name, folder.name)
-        if label not in LABEL_TO_ID:
+        if ACTION.get(folder.name, folder.name) not in LABEL_TO_ID:
             continue
+        label = label_id(folder.name)
         for path in sorted(folder.glob("*.wav")):
             if not include_edge and path.name.startswith("voice_edge_"):
                 continue
@@ -191,7 +199,7 @@ def read_music_tts(root, locales=None, include_edge=False):
             elif len(x) > WINDOW_SAMPLES:
                 left = (len(x) - WINDOW_SAMPLES) // 2
                 x = x[left:left + WINDOW_SAMPLES]
-            positives.append((x, LABEL_TO_ID[label]))
+            positives.append((x, label))
     return positives
 
 
@@ -234,6 +242,9 @@ def read_synthetic_command_zip(path, split="train", voice_prefix=None):
                 x = x[left:left + WINDOW_SAMPLES]
             if label == "no_command":
                 negatives.append(x.astype(np.float32))
+            elif label == "mute":
+                positives.append((x.astype(np.float32),
+                                  label_id({"靜音": "mute", "閉嘴": "shut_up"}[row["text"]])))
             else:
                 positives.append((x.astype(np.float32),
                                   LABEL_TO_ID[SYNTHETIC_LABELS[label]]))
@@ -516,6 +527,8 @@ def main():
                     help="random pitch factors for training clips, e.g. 0.75 1.45")
     ap.add_argument("--tempo-range", type=float, nargs=2, metavar=("LOW", "HIGH"),
                     default=[1.0, 1.0], help="random tempo factors, used with --pitch-range")
+    ap.add_argument("--ignore-jingyin", action="store_true",
+                    help="train 靜音 as not a command, so only 閉嘴 triggers mute")
     ap.add_argument("--seed", type=int, default=SEED)
     args = ap.parse_args()
     if args.mode_only and args.core_only:
@@ -544,7 +557,10 @@ def main():
         ap.error("--pitch-range requires --train-all; validation clips must stay unperturbed")
     if min(*(args.pitch_range or [1]), *args.tempo_range) <= 0:
         ap.error("pitch and tempo factors must be positive")
-    global WINDOW_SAMPLES, FRAME_COUNT, HIGHPASS_HZ, PITCH_RANGE, TEMPO_RANGE
+    if args.ignore_jingyin and (args.mode_only or args.core_only or args.public_positives):
+        ap.error("--ignore-jingyin requires the full command set without --public-positives")
+    global WINDOW_SAMPLES, FRAME_COUNT, HIGHPASS_HZ, PITCH_RANGE, TEMPO_RANGE, IGNORE_JINGYIN
+    IGNORE_JINGYIN = args.ignore_jingyin
     PITCH_RANGE, TEMPO_RANGE = args.pitch_range, args.tempo_range
     WINDOW_SAMPLES = int(args.window_seconds * SR)
     FRAME_COUNT = (WINDOW_SAMPLES - F.N_FFT) // F.HOP + 1
@@ -766,6 +782,7 @@ def main():
         "pitch_range": args.pitch_range,
         "tempo_range": args.tempo_range,
         "seed": args.seed,
+        "ignore_jingyin": args.ignore_jingyin,
         "ambient_sources": [str(path) for path in args.ambient],
         "ambient_repeat": args.ambient_repeat,
         "speech_negatives": [str(path) for path in args.speech_negatives],

@@ -1,0 +1,12 @@
+[
+  "unknown",
+  "mode_tuner",
+  "mode_metronome",
+  "mode_both",
+  "faster_10",
+  "slower_10",
+  "start",
+  "stop",
+  "mute",
+  "unmute"
+]

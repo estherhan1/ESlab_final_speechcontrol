@@ -1,21 +1,21 @@
 ST Edge AI Core v2.2.0-20266 2adc00962
-Created date          : 2026-12-23 15:08:45
-Parameters            : generate --target stm32l4 --name network -m model/chinese_tcres8_hp300_3speakers_chat2/music_commands.tflite --compression none --output /var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.OEEgWjbGUD/gen --workspace /var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.OEEgWjbGUD/genw
+Created date          : 2026-12-23 23:43:02
+Parameters            : generate --target stm32l4 --name network -m model/chinese_tcres8_hp300_3speakers_bizui/music_commands.tflite --compression none --output /var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.9wr77Y9pgJ/gen --workspace /var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.9wr77Y9pgJ/genw
 
 Exec/report summary (generate)
 -----------------------------------------------------------------------------------------------------------------------------------
-model file         :   /Users/esther/Documents/115-1/kws_updown/model/chinese_tcres8_hp300_3speakers_chat2/music_commands.tflite   
+model file         :   model/chinese_tcres8_hp300_3speakers_bizui/music_commands.tflite   
 type               :   tflite                                                                                                      
 c_name             :   network                                                                                                     
 compression        :   none                                                                                                        
 options            :   allocate-inputs, allocate-outputs                                                                           
 optimization       :   balanced                                                                                                    
 target/series      :   stm32l4                                                                                                     
-workspace dir      :   /var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.OEEgWjbGUD/genw                                        
-output dir         :   /var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.OEEgWjbGUD/gen                                         
+workspace dir      :   /var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.9wr77Y9pgJ/genw                                        
+output dir         :   /var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.9wr77Y9pgJ/gen                                         
 model_fmt          :   sa/sa per tensor                                                                                            
 model_name         :   music_commands                                                                                              
-model_hash         :   0x4e7d794d8a27d449c6aa22b91aa9cda6                                                                          
+model_hash         :   0xbadcf7b0723b84b8899ccc21bf04faba                                                                          
 params #           :   65,234 items (64.70 KiB)                                                                                    
 -----------------------------------------------------------------------------------------------------------------------------------
 input 1/1          :   'serving_default_keras_tensor0', f32(1x92x40x1), 14.38 KBytes, activations                                  
@@ -375,10 +375,10 @@ macc=1,425,900 weights=66,248 act=14,720 ram_io=0
 
 Generated files (7)
 ------------------------------------------------------------------------------------------- 
-/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.OEEgWjbGUD/gen/network_data_params.h   
-/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.OEEgWjbGUD/gen/network_data_params.c   
-/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.OEEgWjbGUD/gen/network_data.h          
-/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.OEEgWjbGUD/gen/network_data.c          
-/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.OEEgWjbGUD/gen/network_config.h        
-/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.OEEgWjbGUD/gen/network.h               
-/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.OEEgWjbGUD/gen/network.c               
+/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.9wr77Y9pgJ/gen/network_data_params.h   
+/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.9wr77Y9pgJ/gen/network_data_params.c   
+/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.9wr77Y9pgJ/gen/network_data.h          
+/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.9wr77Y9pgJ/gen/network_data.c          
+/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.9wr77Y9pgJ/gen/network_config.h        
+/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.9wr77Y9pgJ/gen/network.h               
+/var/folders/v2/jbbgx4816w173sb4zxh4xynw0000gn/T/tmp.9wr77Y9pgJ/gen/network.c               

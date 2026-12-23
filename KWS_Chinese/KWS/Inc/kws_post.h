@@ -19,7 +19,7 @@ typedef enum
   KWS_CMD_SLOWER_10,
   KWS_CMD_START,
   KWS_CMD_STOP,
-  KWS_CMD_MUTE,            /* 靜音 and 閉嘴 */
+  KWS_CMD_MUTE,            /* 閉嘴 (靜音 is trained as not a command) */
   KWS_CMD_UNMUTE,
   KWS_N_CLASSES
 } kws_cmd_t;
